@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <meta name="description" content="StackelFair - Strategically Stable. Socially Fair." />
+        <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+        <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+        <title>StackelFair | Strategically Stable. Socially Fair.</title>
+        <link rel="icon" href="data:,">
+        <!--
+        External scripts removed to prevent ad blocker issues
+        -->
+        <script>
+            // Only load visual edit scripts when inside an iframe and visual edits are enabled
+            if (window.self !== window.top && '%REACT_APP_ENABLE_VISUAL_EDITS%' === 'true') {
+                // Load debug monitor script
+                // Debug monitor script removed
+
+                // Configure Tailwind
+                window.tailwind = window.tailwind || {};
+                tailwind.config = {
+                    corePlugins: { preflight: false },
+                };
+
+                // Load Tailwind CDN
+                var tailwindScript = document.createElement('script');
+                tailwindScript.src = 'https://cdn.tailwindcss.com';
+                document.head.appendChild(tailwindScript);
+            }
+        </script>
+        <script>
+            // Suppress ResizeObserver errors globally - must be before any other scripts
+            (function() {
+                const originalError = console.error;
+                const resizeObserverLoopErrRe = /^[^(ResizeObserver loop limit exceeded|ResizeObserver loop completed with undelivered notifications)]/;
+                console.error = function filterWarnings(msg, ...args) {
+                    if (!resizeObserverLoopErrRe.test(msg)) {
+                        originalError(msg, ...args);
+                    }
+                };
+                
+                window.addEventListener('error', function(e) {
+                    if (e.message && (e.message.includes('ResizeObserver loop') || 
+                        e.message === 'ResizeObserver loop completed with undelivered notifications.' ||
+                        e.message === 'ResizeObserver loop limit exceeded')) {
+                        e.stopImmediatePropagation();
+                        e.preventDefault();
+                        return false;
+                    }
+                }, true);
+            })();
+        </script>
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+        <!-- PostHog analytics removed to prevent ad blocker issues -->
+    </body>
+</html>

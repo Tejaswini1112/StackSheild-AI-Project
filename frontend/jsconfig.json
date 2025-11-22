@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "skipLibCheck": true,
+    "checkJs": false,
+    "noEmit": true,
+    "typeAcquisition": {
+      "enable": false
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "build", "dist", "coverage", "**/*.d.ts"]
+}

@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #0a1628;
+    color: #e2e8f0;
+}
+
+.App {
+    min-height: 100vh;
+    background: #0a1628;
+}
+
+/* Custom scrollbar - Dark Blue Theme */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b4a63;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4b5a73;
+}
+
+/* Smooth transitions */
+button, a, input, select, textarea {
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+}
+
+/* Dark Blue Theme Global Overrides */
+.bg-white,
+.bg-white\/80,
+[class*="bg-white"] {
+    background-color: #1e293b !important;
+}
+
+.bg-slate-50 {
+    background-color: #0f172a !important;
+}
+
+.text-slate-600 {
+    color: #94a3b8 !important;
+}
+
+.text-slate-500 {
+    color: #64748b !important;
+}
+
+.text-slate-700 {
+    color: #cbd5e1 !important;
+}
+
+.border {
+    border-color: #334155 !important;
+}
+
+/* Ensure all text is visible on dark backgrounds */
+.text-white,
+.text-slate-100,
+.text-slate-200,
+.text-slate-300 {
+    color: #e2e8f0 !important;
+}
+
+/* Ensure card titles and descriptions are visible */
+[class*="CardTitle"],
+h1, h2, h3, h4, h5, h6 {
+    color: #e2e8f0 !important;
+}
+
+[class*="CardDescription"],
+p {
+    color: #cbd5e1 !important;
+}
+
+/* Override card foreground colors for dark theme */
+.bg-card {
+    background-color: hsl(var(--card)) !important;
+}
+
+.text-card-foreground {
+    color: hsl(var(--card-foreground)) !important;
+}
+
+.text-muted-foreground {
+    color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Ensure all cards have dark backgrounds and light text */
+[class*="rounded-xl"][class*="border"][class*="bg-card"] {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+}
